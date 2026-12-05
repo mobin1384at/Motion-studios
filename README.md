@@ -89,15 +89,17 @@ AGPL and unlicensed sources are idea-only — see `LICENSES.csv`.
 
 ## Status
 
-v1 — built and tested 2026-11-11. All 12 scripts are real and syntax-checked;
+v1.1 — built and tested 2026-11-11; install path fixed 2026-12-06. All 12 scripts are real and syntax-checked;
 `setup.py`, `guard.py`, `captions.py`, `mix.py`, `beat_grid.py`, `qc.py` and
 `check_cuts.py` passed smoke tests with real data; both examples were rendered
 end-to-end with `capture.mjs` + headless Chrome + ffmpeg and passed `qc.py`
 (see `examples/*/README.md`). `transcribe.py`/`tts.py`/`capture.mjs` degrade
 gracefully with install instructions when their optional dependencies are
 missing (faster-whisper, ElevenLabs/Azure keys, puppeteer). `install.ps1`
-(Windows) is written but not syntax-verified — no PowerShell on the build
-machine. Items still open are marked TODO in the files.
+(Windows) is written and statically reviewed (2026-12-05, no syntax errors
+found by reading); a PowerShell parser run and a real Windows run are
+still pending. `install.sh` was runtime-tested in a sandbox (2026-12-05).
+Items still open are marked TODO in the files.
 
 ## GitHub checkout vs. the release zip
 

@@ -44,7 +44,8 @@ with URLs is in [LICENSES.csv](LICENSES.csv).
 ## Open questions (need the user)
 
 - Public repo name for hosting the skill (needed for `npx skills add` and
-  `/plugin marketplace add`).
+  `/plugin marketplace add`) — RESOLVED 2026-12-05: the repo is public at
+  `mobin1384at/Motion-studios`.
 - Whether the skill ships with the Separik brand kit as the default example.
 - `styles/` and `examples/` population (v1.1): copy `STYLE.md` files from
   lemo-opuscar with attribution, and build 3–5 complete example videos.

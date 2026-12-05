@@ -6,8 +6,9 @@ The zip ships `install.sh` / `install.ps1` (made by the scripts builder);
 they copy the folder to **all** relevant paths at once. This page documents
 the manual paths so you can install by hand or verify what the script did.
 
-Prerequisites (checked by `scripts/setup.py`): ffmpeg, Node.js, Python 3,
-and Chrome/Chromium (headless, for HyperFrames rendering).
+Prerequisites (checked by `scripts/setup.py`): ffmpeg (with ffprobe),
+Node.js 20+, Python 3, and Chrome/Chromium (headless, for HyperFrames
+rendering).
 
 ## Claude Code
 
@@ -27,10 +28,19 @@ cp -r motion-studio .claude/skills/
 
 Other install routes (same result):
 
-- Marketplace plugin: `/plugin marketplace add <owner>/<repo>` then
-  `/plugin install motion-studio@<marketplace>` — TODO: repo name not yet
-  decided, see open questions in `CREDITS.md`.
-- `npx skills add <owner>/<repo>` — needs the public repo (TODO).
+- One command (Vercel `skills` CLI — it detects your agents and copies the
+  skill to the right folder for each):
+
+  ```bash
+  npx skills add mobin1384at/Motion-studios
+  ```
+
+  The repo is public, so the old "needs the public repo (TODO)" no longer
+  applies.
+- Marketplace plugin: `/plugin marketplace add mobin1384at/Motion-studios`
+  then `/plugin install motion-studio` — this needs a marketplace manifest
+  (`.claude-plugin/marketplace.json`), which this repo does not ship yet.
+  Until then, use `npx skills add` or copy the folder by hand.
 
 ## Codex (OpenAI)
 
@@ -51,8 +61,10 @@ cp -r motion-studio .agents/skills/
 Notes:
 
 - The old path `~/.codex/skills/` is still read.
-- Or use `$skill-installer motion-studio` (from the `openai/skills` repo);
-  it installs into `~/.codex/skills/`.
+- Or use `$skill-installer mobin1384at/Motion-studios` (Codex's built-in
+  installer accepts a GitHub path). It installs into `~/.codex/skills/`.
+  Note: the `openai/skills` catalog is deprecated — it is not the
+  publishing route anymore.
 - Invoke with `/skills` or `$motion-studio`.
 
 ## Gemini CLI
@@ -71,6 +83,12 @@ Project:
 mkdir -p .gemini/skills
 cp -r motion-studio .gemini/skills/
 # .agents/skills/ also works
+```
+
+Or install straight from the repo (Gemini CLI's own installer):
+
+```bash
+gemini skills install https://github.com/mobin1384at/Motion-studios
 ```
 
 Note: Gemini CLI was discontinued for free / Google AI Pro / Ultra users on
@@ -160,7 +178,10 @@ Notes and limits:
 
 ## Verify the install
 
-Ask the agent: "list your skills" or start a motion task (e.g. "make a 10 s
-reel from this script"). If the skill does not activate, check that the
+Ask the agent to list its skills (`/skills` in Claude Code and Codex,
+`/skills list` in Gemini CLI) and check `motion-studio` is there, or start
+a motion task (e.g. "make a 10 s reel from this script"). In Claude Code,
+if the skills folder did not exist when the session started, run
+`/reload-skills` once. If the skill does not activate, check that the
 folder name is exactly `motion-studio` and that `SKILL.md` sits directly
 inside it with `name: motion-studio` in the frontmatter.

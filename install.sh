@@ -22,6 +22,10 @@ set -euo pipefail
 
 SKILL_NAME="motion-studio"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ ! -f "$SRC/SKILL.md" ]; then
+  echo "error: SKILL.md not found in $SRC — run this script from the skill folder" >&2
+  exit 1
+fi
 MODE="copy"
 if [ "${1:-}" = "--link" ]; then MODE="link"; fi
 if [ "${1:-}" = "--help" ] || [ "${1:-}" = "-h" ]; then
@@ -43,6 +47,8 @@ install_one() {
     ln -s "$SRC" "$dest"
   else
     cp -r "$SRC" "$dest"
+    # Never ship the checkout's git metadata into an agent's skills dir.
+    rm -rf "$dest/.git"
   fi
   echo "  OK  $label -> $dest"
 }

@@ -32,18 +32,30 @@ $SkillName = "motion-studio"
 $Src = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Mode = if ($Link) { "link" } else { "copy" }
 
+$ErrorActionPreference = "Stop"
+
+if (-not (Test-Path (Join-Path $Src "SKILL.md"))) {
+  Write-Host "error: SKILL.md not found in $Src — run this script from the skill folder"
+  exit 1
+}
+
 function Install-One {
   param([string]$Dest, [string]$Label)
   $Parent = Split-Path -Parent $Dest
   if (-not (Test-Path $Parent)) { New-Item -ItemType Directory -Force -Path $Parent | Out-Null }
   if (Test-Path $Dest) {
-    Remove-Item -Recurse -Force $Dest
+    # A plain Remove-Item -Recurse on a symlink deletes the link target's
+    # contents on Windows PowerShell 5.1 — remove a link itself, not its target.
+    if ((Get-Item $Dest -Force).LinkType) { Remove-Item -Force $Dest }
+    else { Remove-Item -Recurse -Force $Dest }
     Write-Host "  (replaced existing $Dest)"
   }
   if ($Mode -eq "link") {
     New-Item -ItemType SymbolicLink -Path $Dest -Target $Src | Out-Null
   } else {
     Copy-Item -Recurse -Force $Src $Dest
+    # Never ship the checkout's git metadata into an agent's skills dir.
+    Remove-Item -Recurse -Force (Join-Path $Dest ".git") -ErrorAction SilentlyContinue
   }
   Write-Host "  OK  $Label -> $Dest"
 }
